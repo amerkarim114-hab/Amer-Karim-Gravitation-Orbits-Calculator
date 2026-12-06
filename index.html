@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Gravitation and Orbits Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:120px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.out td:first-child{color:var(--dim);width:44%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gravitation and Orbits Calculator</h1>
+  <p>Newton's law of gravitation, g at height, weight, orbital speed and period, escape speed, satellite energy and Kepler's third law. Built for the Egyptian Thanawiya gravitation chapter by Amer Karim. Earth values are built in: M = 5.972×10²⁴ kg, R = 6371 km.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. g and weight at a height</h2>
+    <p class="hint">g falls with the square of the distance from the centre: g = GM / (R + h)².</p>
+    <div class="row">
+      <label>Height above the surface (km)<input id="h" type="number" value="400" step="any"></label>
+      <label>Mass of the body (kg)<input id="m" type="number" value="70" step="any"></label>
+      <button id="btnG">Compute</button>
+    </div>
+    <div class="out" id="outG"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Force between two masses</h2>
+    <p class="hint">F = G m₁ m₂ / r², with r measured between the centres. Use the distance in metres.</p>
+    <div class="row">
+      <label>m₁ (kg)<input id="f1" type="number" value="5.972e24" step="any"></label>
+      <label>m₂ (kg)<input id="f2" type="number" value="70" step="any"></label>
+      <label>Distance r (m)<input id="fr" type="number" value="6.371e6" step="any"></label>
+      <button id="btnForce">Compute</button>
+    </div>
+    <div class="out" id="outForce"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Orbit speed, period and escape speed</h2>
+    <p class="hint">Enter the height of the orbit above the surface. v = √(GM/r), T = 2πr/v, escape speed = √(2GM/r).</p>
+    <div class="row">
+      <label>Orbit height (km)<input id="oh" type="number" value="400" step="any"></label>
+      <button id="btnOrbit">Compute</button>
+    </div>
+    <div class="out" id="outOrbit"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Energy of a satellite</h2>
+    <p class="hint">For a circular orbit, kinetic energy is GMm/2r, potential energy is −GMm/r, and the total is negative.</p>
+    <div class="row">
+      <label>Satellite mass (kg)<input id="sm" type="number" value="1000" step="any"></label>
+      <label>Orbit height (km)<input id="sh" type="number" value="400" step="any"></label>
+      <button id="btnEnergy">Compute</button>
+    </div>
+    <div class="out" id="outEnergy"></div>
+  </section>
+
+  <section class="card">
+    <h2>5. Kepler's third law</h2>
+    <p class="hint">T² ∝ a³ around the same body. Compare two orbits, or find the period of one from its radius.</p>
+    <div class="row">
+      <label>Orbit radius a (km)<input id="ka" type="number" value="6771" step="any"></label>
+      <button id="btnKepler">Period from radius</button>
+    </div>
+    <div class="out" id="outKepler"></div>
+    <div class="row" style="margin-top:14px">
+      <label>First radius a₁ (km)<input id="k1" type="number" value="6771" step="any"></label>
+      <label>Second radius a₂ (km)<input id="k2" type="number" value="42164" step="any"></label>
+      <button id="btnCompare">Compare two orbits</button>
+    </div>
+    <div class="out" id="outCompare"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="btnGeo">Geostationary orbit</button>
+    </div>
+    <div class="out" id="outGeo"></div>
+  </section>
+</main>
+<footer>Amer Karim · gravitation tool · G = 6.674×10⁻¹¹ N·m²/kg², results rounded to 4 significant figures where large.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var d = (dp === undefined) ? 4 : dp;
+  var p = Math.pow(10, d);
+  var r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function big(v){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var a = Math.abs(v);
+  if (a >= 1e6 || (a > 0 && a < 1e-3)) return v.toExponential(4);
+  return fmt(v, 4);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function minutes(sec){ return fmt(sec / 60, 1) + ' min'; }
+function hours(sec){ return fmt(sec / 3600, 2) + ' h'; }
+
+$('btnG').onclick = function(){
+  var hk = num('h'), m = num('m');
+  if (!isFinite(hk) || !isFinite(m)) { fail($('outG'), 'Fill in the height and the mass.'); return; }
+  var h = hk * 1000;
+  var g0 = GravLib.gSurface(), g = GravLib.gAtHeight(h);
+  table($('outG'), [
+    ['g at the surface', fmt(g0, 4) + ' m/s²'],
+    ['g at this height', fmt(g, 4) + ' m/s²'],
+    ['Fraction of surface g', fmt(100 * g / g0, 2) + ' %'],
+    ['Weight there', fmt(m * g, 2) + ' N'],
+    ['Weight at the surface', fmt(m * g0, 2) + ' N']
+  ]);
+};
+
+$('btnForce').onclick = function(){
+  var m1 = num('f1'), m2 = num('f2'), r = num('fr');
+  if (!isFinite(m1) || !isFinite(m2) || !isFinite(r)) { fail($('outForce'), 'Fill in both masses and the distance.'); return; }
+  var f = GravLib.force(m1, m2, r);
+  if (!f.ok) { fail($('outForce'), f.reason); return; }
+  table($('outForce'), [
+    ['Force', big(f.F) + ' N'],
+    ['Gravitational field of m₁ at that distance', big(f.F / m2) + ' N/kg']
+  ]);
+};
+
+$('btnOrbit').onclick = function(){
+  var hk = num('oh');
+  if (!isFinite(hk)) { fail($('outOrbit'), 'Enter the orbit height.'); return; }
+  var r = GravLib.R + hk * 1000;
+  var v = GravLib.orbitalSpeed(r), T = GravLib.orbitalPeriod(r), esc = GravLib.escapeSpeed(r);
+  table($('outOrbit'), [
+    ['Orbit radius', fmt(r / 1000, 1) + ' km'],
+    ['Orbital speed', fmt(v, 1) + ' m/s'],
+    ['Orbital speed in km/h', fmt(v * 3.6, 0) + ' km/h'],
+    ['Period', fmt(T, 1) + ' s (' + minutes(T) + ')'],
+    ['Period in hours', hours(T)],
+    ['Escape speed from that radius', fmt(esc, 1) + ' m/s'],
+    ['Escape speed from the surface', fmt(GravLib.escapeSpeed(GravLib.R), 1) + ' m/s']
+  ]);
+};
+
+$('btnEnergy').onclick = function(){
+  var m = num('sm'), hk = num('sh');
+  if (!isFinite(m) || !isFinite(hk)) { fail($('outEnergy'), 'Fill in the mass and the orbit height.'); return; }
+  var e = GravLib.satelliteEnergy(m, GravLib.R + hk * 1000);
+  table($('outEnergy'), [
+    ['Kinetic energy', big(e.ke) + ' J'],
+    ['Potential energy', big(e.pe) + ' J'],
+    ['Total energy', big(e.total) + ' J'],
+    ['Speed in orbit', fmt(e.speed, 1) + ' m/s'],
+    ['Check', 'total = −kinetic energy for a circular orbit']
+  ]);
+};
+
+$('btnKepler').onclick = function(){
+  var ak = num('ka');
+  if (!isFinite(ak) || ak <= 0) { fail($('outKepler'), 'Enter a positive orbit radius.'); return; }
+  var a = ak * 1000, T = GravLib.keplerThird(a);
+  table($('outKepler'), [
+    ['Orbit radius', fmt(ak, 1) + ' km'],
+    ['Period', fmt(T, 1) + ' s (' + hours(T) + ')'],
+    ['Period in days', fmt(T / 86400, 3) + ' d'],
+    ['Speed', fmt(GravLib.orbitalSpeed(a), 1) + ' m/s']
+  ]);
+};
+
+$('btnCompare').onclick = function(){
+  var a1k = num('k1'), a2k = num('k2');
+  if (!isFinite(a1k) || !isFinite(a2k) || a1k <= 0 || a2k <= 0) { fail($('outCompare'), 'Both radii must be positive numbers.'); return; }
+  var a1 = a1k * 1000, a2 = a2k * 1000;
+  var T1 = GravLib.keplerThird(a1), T2 = GravLib.keplerThird(a2);
+  table($('outCompare'), [
+    ['Period of the first orbit', fmt(T1 / 60, 1) + ' min'],
+    ['Period of the second orbit', fmt(T2 / 60, 1) + ' min'],
+    ['T₂ / T₁', fmt(T2 / T1, 3)],
+    ['(a₂ / a₁)^1.5', fmt(GravLib.periodRatio(a2, a1), 3)],
+    ['Speed ratio v₂ / v₁', fmt(GravLib.orbitalSpeed(a2) / GravLib.orbitalSpeed(a1), 4)]
+  ]);
+};
+
+$('btnGeo').onclick = function(){
+  var r = GravLib.geostationaryRadius();
+  table($('outGeo'), [
+    ['Radius from the centre', fmt(r / 1000, 0) + ' km'],
+    ['Height above the surface', fmt(GravLib.altitudeFromRadius(r) / 1000, 0) + ' km'],
+    ['Period', 'one sidereal day (86164 s)'],
+    ['Speed', fmt(GravLib.orbitalSpeed(r), 0) + ' m/s']
+  ]);
+};
+</script>
+</body>
+</html>
