@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-gravitation-orbits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gravitation and orbits calculator for the Thanawiya physics chapter, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "verify": "python3 verify.py"
+  },
+  "author": "Amer Karim"
+}
