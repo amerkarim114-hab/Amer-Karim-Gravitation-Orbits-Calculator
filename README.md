@@ -41,7 +41,7 @@ reason (`INVALID_INPUT`, `DISTANCE_ZERO`, `UNKNOWN_MODE`).
 ## Tests
 
 ```bash
-npm test            # 13 tests against lib.js, including the physics anchors
+npm test            # node --test: 13 tests against lib.js, including the physics anchors
 python3 verify.py   # the 19 stored cases in cases.json, in all four languages
 ```
 
@@ -70,7 +70,7 @@ gravitation.cpp   C++ version
 Gravitation.java  Java version
 cases.json        the shared fixtures
 verify.py         runs the fixtures in all four languages
-test/             node:test suite
+gravitation.test.mjs  the node:test suite
 ```
 
 ## Limits
