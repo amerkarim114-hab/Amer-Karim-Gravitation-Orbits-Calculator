@@ -1,0 +1,130 @@
+[
+  {
+    "name": "surface",
+    "input": "surface",
+    "expected": [
+      9.819532032815959
+    ]
+  },
+  {
+    "name": "gheight400",
+    "input": "gheight 400",
+    "expected": [
+      8.693614407277547
+    ]
+  },
+  {
+    "name": "gheight0",
+    "input": "gheight 0",
+    "expected": [
+      9.819532032815959
+    ]
+  },
+  {
+    "name": "gheight35786",
+    "input": "gheight 35786",
+    "expected": [
+      0.22426763630354962
+    ]
+  },
+  {
+    "name": "weight70",
+    "input": "weight 70 400",
+    "expected": [
+      608.5530085094283
+    ]
+  },
+  {
+    "name": "forceEarth70",
+    "input": "force 5.972e24 70 6.371e6",
+    "expected": [
+      687.3672422971172
+    ]
+  },
+  {
+    "name": "forceZeroDistance",
+    "input": "force 1 1 0",
+    "expected": "DISTANCE_ZERO"
+  },
+  {
+    "name": "orbit400",
+    "input": "orbit 400",
+    "expected": [
+      7672.317977748072,
+      5545.057939243552
+    ]
+  },
+  {
+    "name": "orbitGeostationary",
+    "input": "orbit 35786",
+    "expected": [
+      3074.8090580796625,
+      86145.26560559757
+    ]
+  },
+  {
+    "name": "escapeSurface",
+    "input": "escape 0",
+    "expected": [
+      11185.72649237147
+    ]
+  },
+  {
+    "name": "escape400",
+    "input": "escape 400",
+    "expected": [
+      10850.296138970241
+    ]
+  },
+  {
+    "name": "energy1000",
+    "input": "energy 1000 400",
+    "expected": [
+      29432231575.838135,
+      -58864463151.67627,
+      -29432231575.838135
+    ]
+  },
+  {
+    "name": "kepler6771",
+    "input": "kepler 6771",
+    "expected": [
+      5545.057939243552
+    ]
+  },
+  {
+    "name": "ratioTwoOrbits",
+    "input": "ratio 6771 42164",
+    "expected": [
+      0.06435266157785262
+    ]
+  },
+  {
+    "name": "geostationary",
+    "input": "geo",
+    "expected": [
+      42163111.82545872,
+      35792.11182545872
+    ]
+  },
+  {
+    "name": "negativeHeight",
+    "input": "gheight -5",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "unknownMode",
+    "input": "nope 1",
+    "expected": "UNKNOWN_MODE"
+  },
+  {
+    "name": "missingArgument",
+    "input": "weight 70",
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "name": "badToken",
+    "input": "gheight abc",
+    "expected": "INVALID_INPUT"
+  }
+]
